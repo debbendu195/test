@@ -1,0 +1,162 @@
+import 'package:event_platform/view/components/custom_nav_bar/technician_navbar.dart';
+import 'package:event_platform/view/screen/role_screen/dentist/dentist_home/widget/custom_case_card/custom_case_card.dart';
+<<<<<<< HEAD
+import 'package:event_platform/view/screen/role_screen/technician/technician_home/widget/custom_technician_case_card.dart';
+=======
+>>>>>>> e9a286975caf1e2189261dcd4decf72ced892129
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+
+import '../../../../../../../utils/app_colors/app_colors.dart';
+import '../../../../../../components/custom_text/custom_text.dart';
+import '../../../../../../components/custom_text_field/custom_text_field.dart';
+
+class TechnicianHomeScreen extends StatelessWidget {
+  const TechnicianHomeScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: SafeArea(
+        child: Column(
+          children: [
+            /// Scrollable Body
+            Expanded(
+              child: SingleChildScrollView(
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 10),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      CustomTextField(
+                        hintText: 'Search by CaseTitle',
+                        hintStyle: TextStyle(color: AppColors.grey),
+                        fieldBorderRadius: 15,
+                        fieldBorderColor: AppColors.grey1,
+                        fillColor: AppColors.white,
+                        prefixIcon: Icon(Icons.search, color: AppColors.black),
+                      ),
+<<<<<<< HEAD
+                      SizedBox(height: 24),
+                      CustomText(
+                        text: 'Recent Cases Posted by Dentists',
+                        color: AppColors.primary,
+                        fontSize: 16,
+                        fontWeight: FontWeight.w600,
+                      ),
+        
+                      /// Card Section with vertical padding
+                      ListView.builder(
+                        padding: EdgeInsets.only(top: 20.h),
+                        physics: const NeverScrollableScrollPhysics(),
+                        shrinkWrap: true,
+                        itemCount: 10,
+                        itemBuilder: (context, index) {
+                          return CustomTechnicianCaseCard(
+                            all: false,
+                            inProgress: true,
+                            complete: true,
+                          );
+                        },
+                      )
+                    ],
+                  ),
+=======
+                    )
+                  ],
+                ),
+              ],
+            ),
+          ),
+
+          SizedBox(height: 12),
+          Divider(thickness: 2),
+          SizedBox(height: 5),
+
+          /// Scrollable Body
+          Expanded(
+            child: SingleChildScrollView(
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 10),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    CustomTextField(
+                      hintText: 'Search by CaseTitle',
+                      hintStyle: TextStyle(color: AppColors.grey),
+                      fieldBorderRadius: 15,
+                      fieldBorderColor: AppColors.grey1,
+                      fillColor: AppColors.white,
+                      prefixIcon: Icon(Icons.search, color: AppColors.black),
+                    ),
+                    SizedBox(height: 24),
+                    CustomText(
+                      text: 'Recent Cases Posted by Dentists',
+                      color: AppColors.primary,
+                      fontSize: 16,
+                      fontWeight: FontWeight.w600,
+                    ),
+
+                    /// Card Section with vertical padding
+                    ListView.builder(
+                      padding: EdgeInsets.only(top: 20.h),
+                      physics: const NeverScrollableScrollPhysics(),
+                      shrinkWrap: true,
+                      itemCount: 10,
+                      itemBuilder: (context, index) {
+                        return CustomCaseCard(
+                          all: false,
+                          inProgress: true,
+                          complete: true,
+                        );
+                      },
+                    )
+                  ],
+>>>>>>> e9a286975caf1e2189261dcd4decf72ced892129
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+      bottomNavigationBar: TechnicianNavbar(currentIndex: 1),
+    );
+  }
+}
+/*
+Widget _buildCard({
+  required IconData icon,
+  required String title,
+  required String msg,
+  required String time,
+  required Color color,
+}) {
+  return Container(
+    padding: const EdgeInsets.all(10),
+    decoration: BoxDecoration(
+      color: AppColors.white_50,
+      borderRadius: BorderRadius.circular(10),
+    ),
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          children: [
+            Icon(icon, color: color, size: 18),
+            const SizedBox(width: 6),
+            CustomText(
+              text: title,
+              fontSize: 14,
+              fontWeight: FontWeight.w600,
+              color: color,
+            ),
+          ],
+        ),
+        const SizedBox(height: 6),
+        CustomText(text: msg, fontSize: 13, color: AppColors.black),
+        const SizedBox(height: 4),
+        CustomText(text: time, fontSize: 11, color: AppColors.grey),
+      ],
+    ),
+  );
+}*/
